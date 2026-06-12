@@ -13,10 +13,12 @@
 #endif
 
 #if defined(_WIN32) || defined(WIN32) || defined(_WIN64)
-    #define LIBMONOTIME_OS_WINDOWS
+    #define LIBMONOTIME_PLATFORM_WINDOWS
+#elif defined(__APPLE__) || defined(__MACH__)
+    #define LIBMONOTIME_PLATFORM_APPLE
 #endif
 
-#ifdef LIBMONOTIME_OS_WINDOWS
+#ifdef LIBMONOTIME_PLATFORM_WINDOWS
     #ifdef LIBMONOTIME_STATIC
         #ifdef _MSC_VER
             #define LIBMONOTIME_API
@@ -39,6 +41,18 @@
 #endif
 
 #define LIBMONOTIME_ABI
+
+#include <stdbool.h>
+#include <stdint.h>
+
+typedef uint64_t monotime_t; // nanoseconds.
+
+#define MONOTIME_SECOND      (1000000000ULL)
+#define MONOTIME_MILLISECOND (1000000ULL)
+#define MONOTIME_MICROSECOND (1000ULL)
+#define MONOTIME_NANOSECOND  (1ULL)
+
+LIBMONOTIME_API bool LIBMONOTIME_ABI monotime_now(monotime_t *time); // time can be NULL.
 
 #ifdef __cplusplus
     }
