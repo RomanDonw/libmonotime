@@ -1,4 +1,4 @@
-# Simple platform-independent C99 monotonic time getter library
+# Simple platform-independent C99 monotonic time getter library.
 
 <!-- ========================================================================================================================================================== -->
 
